@@ -5,12 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
-  # Daily redeploy of main so the crawler snapshots (tools/prerender.mjs) pick up content edited in
-  # Firestore since the last push; humans always get live content, bots get the latest snapshot.
+  # Weekly (Mondays) redeploy of main so the crawler snapshots (tools/prerender.mjs) pick up content
+  # edited in Firestore since the last push; humans always get live content, bots get the latest snapshot.
   schedule:
-    - cron: "17 9 * * *"
+    - cron: "17 9 * * 1"
 
-# A push and the daily refresh must never deploy over each other.
+# A push and the weekly refresh must never deploy over each other.
 concurrency:
   group: vercel-deploy
   cancel-in-progress: false
@@ -65,7 +65,7 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: vercel deploy --prebuilt --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
 
-      # Tell Bing & the other IndexNow engines to recrawl. Pushes only — the daily refresh changes
+      # Tell Bing & the other IndexNow engines to recrawl. Pushes only — the weekly refresh changes
       # nothing a search engine needs to hear about. A failed ping never fails the deploy.
       - name: Ping IndexNow
         if: github.event_name == 'push'
