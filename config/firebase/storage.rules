@@ -20,7 +20,8 @@ service firebase.storage {
           "petr1264k@gmail.com",
           "lakeqiao3805@gmail.com",
           "js1154539@gmail.com",
-          "bayleeeffendi@gmail.com"      // Coral Springs chapter admin — photo uploads only
+          "bayleeeffendi@gmail.com",     // Coral Springs chapter admin — photo uploads only
+          "vwtang10@gmail.com"           // Virginia chapter admin — photo uploads only
         ];
     }
 
